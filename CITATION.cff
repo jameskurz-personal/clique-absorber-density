@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the paper and the version of the accompanying software you used."
+title: "The Absorber Density of Cliques"
+version: "2.1.0"
+date-released: "2026-12-30"
+url: "https://hexagonmath.org/2612.08273"
+repository-code: "https://github.com/jameskurz-personal/clique-absorber-density"
+license: "MIT"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25651487"
+    description: "Zenodo concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25657657"
+    description: "Zenodo v2.0 record"
+  - type: url
+    value: "https://hexagonmath.org/2612.08273"
+    description: "Hexagon Math record (2612.08273)"
+authors:
+  - family-names: Kurz
+    given-names: James
+    affiliation: Independent Researcher
+    email: james.kurz@gmail.com
+    orcid: "https://orcid.org/0009-0005-1784-7675"
+abstract: >-
+  Proves that the rooted density threshold for K_q-absorbers is q for every
+  integer q >= 3, with every density above q admissible and strict
+  non-attainment on finite divisible remainders. Includes a Lean 4.37.0
+  formalization of equality, admissibility above q, and non-attainment.
+keywords:
+  - graph-decomposition
+  - absorption-method
+  - cliques
+  - steiner-trades
+  - lean4
+preferred-citation:
+  type: article
+  title: "The Absorber Density of Cliques"
+  version: "2.1.0"
+  authors:
+    - family-names: Kurz
+      given-names: James
+      affiliation: Independent Researcher
+      email: james.kurz@gmail.com
+      orcid: "https://orcid.org/0009-0005-1784-7675"
+  year: 2026

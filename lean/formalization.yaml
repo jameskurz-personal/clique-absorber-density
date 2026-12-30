@@ -1,0 +1,397 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Absorber Density of Cliques"
+  description: >-
+    Complete, unconditional Lean 4.37.0 proof of Delcourt–Kelly–Postle
+    Conjecture 11.3 (arXiv:2402.17857): for every integer q >= 3, the exact
+    K_q-absorber rooted 2-density threshold satisfies d_abs(K_q) = q
+    (dAbs_eq_all_q), every admissible density satisfies r > q strictly
+    (admissible_gt_all_q), and every r = q + eps (eps > 0) is admissible
+    (admissible_q_add_eps). Across 24 core modules (40,991 lines), root
+    library DKPAbsorberBarrier.lean (38 lines), pure term-mode
+    PalomarSolution.lean (295 lines), and Audit.lean (472 lines), giving 27
+    built proof-side files totaling 41,796 lines, accompanied by the separately
+    compiled 297-line (12,849-byte) Mathlib-only PalomarChallenge.lean
+    statement stub carrying 24 intentional sorry placeholders by design
+    (42,093 lines total across 28 Lean 4.37.0 files, every file beginning with
+    the `module` header), the package compiles under `lake build --wfail`
+    with zero sorry, zero admit, zero warnings, zero native_decide, and
+    strictly standard Lean axioms [propext, Classical.choice, Quot.sound]
+    across all 203 audited declarations in Audit.lean (179 core declarations
+    across all 24 modules plus all 24 Palomar solution twins).
+    The 24 core modules establish end-to-end:
+    (1) Foundations & Doubling Reduction (Basic, DAbsEndToEnd): exact DKP
+    Definitions 1.7--1.10 (IsKqDecomp, IsKqAbsorber, DensLe, Admissible,
+    dAbs) on vertex universe Nat, active trade extraction, minimality iff
+    clique-edge connectedness, connected (q-1)-regular bipartite circulant
+    leaves L(q, m), and the Doubling Reduction;
+    (2) All-q Upper Bound d_abs(K_q) <= q (IntegralDecomp, InitialAbsorber,
+    UpperBase, CylinderQ3, StarTransformer, AntiCliqueGe4, UpperBoundAllQ,
+    RankAndUpperBound): complete self-contained Wilson / Graver--Jurkat
+    integral K_q-decomposition theorem for graphs, self-contained proof of
+    initial K_q-absorber existence with independent roots (graph case of
+    DKP arXiv:2412.09710, Theorem 1.2), anti-edge subdivision nabla_q,
+    triangular-cylinder anti-clique absorbers (q = 3, density at most 3 + 1/h),
+    depth-l bipartite-line-graph star-transformer anti-clique absorbers
+    (q >= 4, density at most q + 1/(2(l-1)), including the merged 4-degenerate layer
+    at q = 4), rooted 2-density concatenation (DKP arXiv:2402.17857,
+    Lemmas 5.1 and 10.5), uniform order bound C_2 via finite canonical
+    enumeration and relabeling, the full admissible ray Admissible q (q + eps),
+    and dAbs q <= q for all q >= 3;
+    (3) All-q Lower Bound & Strict Non-Attainment (TriangleBarrier,
+    MultisetTradeBase, MultisetTradeQ4, MultisetTradeQ5, MultisetTradeQ5Close,
+    TradeTrailsAndRank, ResidualDischargingQGe7, ResidualQ6, BlockCutsQ6,
+    MixedTradeWitnesses, DAbsAllQ): combinatorial 2-manifold edge-gluing
+    invariant and Euler bound at q = 3, multiset simultaneous induction for
+    closed and open families at q = 4 and q = 5, weighted bipartite
+    incidence-matrix rank bound over fields of characteristic p | (q - 1) and
+    trail-group decompositions, residual-clique discharging for q >= 7
+    (including the sharp mixed-trade bound e >= qv at q >= 7, the strict
+    mixed-trade gap 2qv + q <= 2e for all q >= 8 and qv + q <= e for all odd
+    q >= 9, and strict purity whenever 2e < 2qv + q), block-graph cut-demand
+    analysis for q = 6 (including the sharp mixed-trade bound e >= 6v - 3 when
+    b > 0), the explicit parametric two-star-array mixed-trade witnesses for
+    every q >= 4 (certifying residual count b = 1, edge connectedness, and
+    attaining the stated gaps at q = 6 [58, 345], q = 7 [81, 567], q = 8
+    [108, 868], and q = 9 [139, 1260], pinning q = 8 as the exact threshold for
+    e > qv), sharp closed-trade bound q*v <= e + 2q for all q >= 3, strict
+    non-attainment Admissible q r -> q < r, and exact equality dAbs q = q for
+    every q >= 3;
+    (4) Companion Structural Results (UniversalBarrier,
+    ConnectivityAndSplitGrid, MasterReduction): universal barrier
+    q - 2q/((q-1)^2 + 2), Grid Trade decomposition, edge-connectedness, and
+    edge/vertex counts, sharp 4-vertex-connectivity for q >= 4, 2-node
+    Split-Grid trade with 4-separator and its exact induced-C_4 edge set,
+    infinitesimal 4-separator flex criterion for q >= 5, rigidity-patching
+    deficit for q >= 6, connected C_6 + 2 Oct un-rooted counterexample with
+    full absorber connectivity, and Master V_{>=3} Identity.
+    Scope note: what remains outside Lean are the random-graph 1/q threshold
+    corollary (applying DKP arXiv:2402.17857 Theorems 1.11--1.12),
+    general-graph Split-Grid networks SG_q(T) beyond the 2-node instance,
+    continuous rotation-flex families, and the q >= 7 6-connected flexible
+    trade extension. Python scripts in verify/ check selected finite examples;
+    Corollary 5 and continuous motions are proved on paper.
+  authors:
+    - James Kurz
+  responsible_maintainers:
+    - James Kurz
+  license: MIT
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C70
+    - 05C35
+    - 05C40
+    - 05B07
+    - 52C25
+
+sources:
+  - title: "The Absorber Density of Cliques"
+    authors:
+      - James Kurz
+    id: "dkp-absorber-density-barrier-preprint"
+    type: paper
+    location: "Companion repository https://github.com/jameskurz-personal/clique-absorber-density (paper/ and lean/)"
+    relationship: partial_formalization
+    author_endorsement: participated
+    note: >-
+      Preprint by James Kurz (ORCID 0009-0005-1784-7675, independent
+      researcher). This Lean 4.37.0 package verifies the complete unconditional
+      all-q resolution of DKP Conjecture 11.3 across 24 core modules (179
+      audited core declarations plus 24 Palomar flagship twins in
+      PalomarChallenge.lean and PalomarSolution.lean; 203 audited declarations
+      in Audit.lean) with zero sorry across all 27 built proof-side files,
+      zero warnings under `lake build --wfail`, zero native_decide, and
+      strictly standard axioms [propext, Classical.choice, Quot.sound].
+  - title: "Clique Decompositions in Random Graphs via Refined Absorption"
+    authors:
+      - Michelle Delcourt
+      - Tom Kelly
+      - Luke Postle
+    id: "arXiv:2402.17857"
+    type: paper
+    location: "Preprint, arXiv:2402.17857 (2024)"
+    relationship: background
+    note: "Defines K_q-absorbers and d_abs(K_q) (Definitions 1.7--1.10), proves d_abs(K_3) <= 3 (Theorem 1.14), d_abs(K_q) <= q + 1/2 (Theorem 1.15), d_abs(K_q) >= q - 1 (Corollary 11.2), formulates Conjecture 11.3 (d_abs(K_q) = q for every q >= 3), and introduces the anti-clique reduction framework (Lemmas 5.1 and 10.3--10.5)."
+  - title: "A Short Proof of the Existence of K_q^r-absorbers"
+    authors:
+      - Michelle Delcourt
+      - Tom Kelly
+      - Luke Postle
+    id: "arXiv:2412.09710"
+    type: paper
+    location: "Preprint, arXiv:2412.09710 (2024)"
+    relationship: background
+    note: "Gives a short self-contained proof of the existence of initial K_q-absorbers with independent roots (Theorem 1.2), whose graph case (r = 2) is formalized from first principles in IntegralDecomp.lean and InitialAbsorber.lean."
+  - title: "Edge-decompositions of graphs with high minimum degree"
+    authors:
+      - Ben Barber
+      - Daniela Kuhn
+      - Allan Lo
+      - Deryk Osthus
+    id: "barber-kuhn-lo-osthus-2016-advmath288"
+    type: paper
+    location: "Adv. Math. 288 (2016), 337--385"
+    relationship: background
+    note: "Establishes existence of finite K_q-absorbers for arbitrary finite K_q-divisible graphs (together with Glock--Kuhn--Lo--Osthus, Mem. AMS 284 (2023), and arXiv:2412.09710)."
+  - title: "On the spectrum of Steiner (v, k, t) trades I"
+    authors:
+      - Brenton D. Gray
+      - Colin Ramsay
+    id: "gray-ramsay-2000-jcmcc34"
+    type: paper
+    location: "J. Combin. Math. Combin. Comput. 34 (2000), 133--158"
+    relationship: background
+    note: "Establishes the minimum volume 2k - 2 for Steiner (k, 2)-trades, matching the (q-1) x (q-1) Grid Trade extremal density."
+
+related_formalizations:
+  - id: "https://github.com/gdahia/ExistenceOfSteinerSystems"
+    relationship: independent
+    note: "Independent Lean formalization of the existence of Steiner systems whose scope includes a finite absorber for every divisible graph; in this package, initial K_q-absorber existence for graphs is proved completely internally in IntegralDecomp.lean and InitialAbsorber.lean."
+
+status:
+  scope: >-
+    Complete, unconditional end-to-end Lean 4.37.0 formalization of
+    Delcourt--Kelly--Postle Conjecture 11.3 (arXiv:2402.17857):
+    dAbs_eq_all_q (forall q >= 3, dAbs q = q), strict non-attainment
+    admissible_gt_all_q (Admissible q r -> q < r), the full admissible ray
+    admissible_q_add_eps (Admissible q (q + eps)), self-contained initial and
+    arbitrarily tight K_q-absorber existence (exists_initial_kq_absorber,
+    exists_dense_kq_absorber), sharp closed-trade bounds q*v <= e + 2q for
+    all q >= 3 (q = 3, 4, 5, 6, >= 7), the q >= 6 mixed-trade stability gap,
+    strict q >= 8 mixed-trade improvement (2qv + q <= 2e, and qv + q <= e for
+    odd q >= 9), purity corollaries, and the explicit parametric two-star-array
+    mixed-trade sharpness witness family for all q >= 4 (including (58, 345)
+    at q = 6, (81, 567) at q = 7, (108, 868) at q = 8, and (139, 1260) at
+    q = 9). All 27 built library, solution, and audit files (41,796 lines
+    across 24 core modules [40,991 lines], DKPAbsorberBarrier.lean [38 lines],
+    PalomarSolution.lean [295 lines], and Audit.lean [472 lines]; 42,093 lines
+    total across 28 files including the 297-line, 12,849-byte Mathlib-only
+    PalomarChallenge.lean stub) compile with zero sorry, zero warnings
+    (`lake build --wfail`), zero native_decide, zero custom axioms, and
+    strictly standard Lean axioms [propext, Classical.choice, Quot.sound]
+    across all 203 audited declarations. PalomarChallenge.lean intentionally
+    contains 24 sorry placeholders by design as the unproved challenge stub
+    whose 24 theorem statements and 19 transparent definitions are discharged
+    character-for-character verbatim in PalomarSolution.lean via pure
+    term-mode forwarding wrappers (zero by, sorry, private, or native_decide).
+    Outside Lean: the random-graph 1/q threshold corollary (invoking DKP
+    arXiv:2402.17857 Theorems 1.11--1.12), general-graph Split-Grid networks
+    SG_q(T) beyond the 2-node case, continuous rotation-flex families, and the
+    q >= 7 6-connected flexible trade extension. Python checks selected finite
+    examples in verify/; Corollary 5 and continuous motions are proved on paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: PalomarDKPAbsorberBarrier.dAbs_eq_all_q
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.admissible_gt_all_q
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.dAbs_ge_all_q
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.dAbs_le_all_q
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.admissible_q_add_eps
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.exists_initial_kq_absorber
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.exists_dense_kq_absorber
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.closed_kq_trade_sharp_bound_all_q
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.closed_k3_trade_euler_bound
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.closed_k4_trade_sharp_bound
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.closed_k5_trade_sharp_bound
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.closed_kq_trade_sharp_bound_six
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.closed_kq_trade_sharp_bound_ge_seven
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.closed_kq_trade_mixed_six
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.closed_kq_trade_mixed_ge_seven
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.closed_kq_trade_mixed_strict_ge_eight
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.closed_kq_trade_mixed_odd_ge_nine
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.closed_kq_trade_pure_of_lt_six
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.closed_kq_trade_pure_of_lt_ge_seven
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.closed_kq_trade_pure_of_lt_ge_eight
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.mixed_trade_witness_family
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.mixed_trade_witness_six
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.mixed_trade_witness_seven
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+    - declaration: PalomarDKPAbsorberBarrier.doubling_reduction
+      file: lean/PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: lean/comparator_dkp_absorber_barrier.json
+      literature_dependencies: []
+
+alignment:
+  - informal_claim: "Complete resolution of Delcourt--Kelly--Postle Conjecture 11.3 (arXiv:2402.17857): d_abs(K_q) = q for every integer q >= 3, with strict non-attainment (Admissible q r -> q < r) and full admissible ray (q, infinity)."
+    declaration: PalomarDKPAbsorberBarrier.dAbs_eq_all_q
+    module: PalomarChallenge
+    status: proved
+    note: "Unconditional end-to-end proof accompanied by admissible_gt_all_q, dAbs_ge_all_q, dAbs_le_all_q, and admissible_q_add_eps under exact DKP Definitions 1.7--1.10 on vertex universe Nat."
+  - informal_claim: "Self-contained existence of finite initial K_q-absorbers with independent roots (graph case of DKP arXiv:2412.09710 Theorem 1.2) and arbitrarily tight K_q-absorbers of rooted 2-density <= q + 1/k (DKP arXiv:2402.17857 Lemma 10.5) for every q >= 3."
+    declaration: PalomarDKPAbsorberBarrier.exists_dense_kq_absorber
+    module: PalomarChallenge
+    status: proved
+    note: "Accompanied by exists_initial_kq_absorber (proved from scratch via IntegralDecomp.lean and InitialAbsorber.lean), CylinderQ3.lean (q = 3), StarTransformer.lean, and AntiCliqueGe4.lean (q >= 4)."
+  - informal_claim: "Sharp closed-trade lower bound e(G) >= q(|V(G)| - 2) for every simple edge-connected closed K_q-trade and every integer q >= 3, plus the Doubling Reduction to absorber rooted density."
+    declaration: PalomarDKPAbsorberBarrier.closed_kq_trade_sharp_bound_all_q
+    module: PalomarChallenge
+    status: proved
+    note: "Joins q = 3 (closed_k3_trade_euler_bound), q = 4 (closed_k4_trade_sharp_bound via multiset induction), q = 5 (closed_k5_trade_sharp_bound via multiset induction), q = 6 (closed_kq_trade_sharp_bound_six via block cuts), and q >= 7 (closed_kq_trade_sharp_bound_ge_seven via residual discharging), fed into doubling_reduction."
+  - informal_claim: "Sharp mixed-trade stability gap, strict q >= 8 density gap, purity corollaries, and explicit parametric mixed-trade witnesses for every q >= 4: any simple edge-connected closed K_q-trade with residual blocks (b > 0) satisfies e >= 6v - 3 (q = 6), e >= qv (q = 7), 2e >= 2qv + q (all q >= 8, hence e > qv strictly and e >= qv + q/2 for even q >= 8), and e >= qv + q (odd q >= 9), with parametric two-star-array mixed-trade witnesses certified in Lean for every q >= 4 (exact residualCount = 1 and counts v = q + 2 + 2(q-1)^2, e = (4q-1) C(q,2), attaining the stated gaps at q = 6 [58, 345], q = 7 [81, 567], q = 8 [108, 868], and q = 9 [139, 1260])."
+    declaration: PalomarDKPAbsorberBarrier.closed_kq_trade_mixed_strict_ge_eight
+    module: PalomarChallenge
+    status: proved
+    note: "Accompanied by closed_kq_trade_mixed_six, closed_kq_trade_mixed_ge_seven, closed_kq_trade_mixed_odd_ge_nine, closed_kq_trade_pure_of_lt_six, closed_kq_trade_pure_of_lt_ge_seven, closed_kq_trade_pure_of_lt_ge_eight, mixed_trade_witness_family, mixed_trade_witness_six, and mixed_trade_witness_seven."
+  - informal_claim: "Prose-only results outside the Lean formalization: random-graph 1/q threshold corollary (invoking DKP arXiv:2402.17857 Theorems 1.11--1.12), general-graph Split-Grid networks SG_q(T) beyond the 2-node instance, continuous rotation-flex families, and the q >= 7 6-connected flexible trade extension."
+    declaration: ""
+    module: ""
+    status: not-formalized
+    note: "Proved in full detail in the companion manuscript; Python scripts in verify/ check selected finite examples, while Corollary 5 and continuous motions are proved on paper."
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Anthropic
+        - OpenAI
+        - Google
+        - xAI
+      tool_setup: >-
+        Human-directed iterative proof discovery, Lean 4 formalization, refactoring,
+        and adversarial multi-model auditing orchestrated by James Kurz with full
+        Lean 4.37.0 kernel verification.
+      notes: >-
+        James Kurz set the research program and sequence of goals, designed the
+        adversarial multi-model verification workflow, and made all decisions on
+        mathematical scope and standards. AI systems across independent model
+        families assisted with proof exploration, Lean 4 formalization, exposition,
+        and verification scripts. The Lean 4.37.0 library machine-checks the
+        complete end-to-end proof of Delcourt--Kelly--Postle Conjecture 11.3
+        from Mathlib using only standard axioms; the paper prose and paper-only
+        companion remarks have not yet undergone external human peer review.
+
+review:
+  status: self-assessed
+  notes: >-
+    Verified mechanically by the Lean 4 kernel (v4.37.0, zero sorry across all 27
+    built library, solution, and audit files, while PalomarChallenge.lean
+    intentionally contains 24 sorry placeholders by design as the unproved
+    challenge stub; zero warnings under `lake build --wfail`, zero admit,
+    zero native_decide, strictly [propext, Classical.choice, Quot.sound] across
+    all 203 audited declarations) and audited for definition concordance and
+    scope honesty. Not externally peer-reviewed.

@@ -1,0 +1,36 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "definition_names": [],
+  "theorem_names": [
+    "PalomarDKPAbsorberBarrier.dAbs_eq_all_q",
+    "PalomarDKPAbsorberBarrier.admissible_gt_all_q",
+    "PalomarDKPAbsorberBarrier.dAbs_ge_all_q",
+    "PalomarDKPAbsorberBarrier.dAbs_le_all_q",
+    "PalomarDKPAbsorberBarrier.admissible_q_add_eps",
+    "PalomarDKPAbsorberBarrier.exists_initial_kq_absorber",
+    "PalomarDKPAbsorberBarrier.exists_dense_kq_absorber",
+    "PalomarDKPAbsorberBarrier.closed_kq_trade_sharp_bound_all_q",
+    "PalomarDKPAbsorberBarrier.closed_k3_trade_euler_bound",
+    "PalomarDKPAbsorberBarrier.closed_k4_trade_sharp_bound",
+    "PalomarDKPAbsorberBarrier.closed_k5_trade_sharp_bound",
+    "PalomarDKPAbsorberBarrier.closed_kq_trade_sharp_bound_six",
+    "PalomarDKPAbsorberBarrier.closed_kq_trade_sharp_bound_ge_seven",
+    "PalomarDKPAbsorberBarrier.closed_kq_trade_mixed_six",
+    "PalomarDKPAbsorberBarrier.closed_kq_trade_mixed_ge_seven",
+    "PalomarDKPAbsorberBarrier.closed_kq_trade_mixed_strict_ge_eight",
+    "PalomarDKPAbsorberBarrier.closed_kq_trade_mixed_odd_ge_nine",
+    "PalomarDKPAbsorberBarrier.closed_kq_trade_pure_of_lt_six",
+    "PalomarDKPAbsorberBarrier.closed_kq_trade_pure_of_lt_ge_seven",
+    "PalomarDKPAbsorberBarrier.closed_kq_trade_pure_of_lt_ge_eight",
+    "PalomarDKPAbsorberBarrier.mixed_trade_witness_family",
+    "PalomarDKPAbsorberBarrier.mixed_trade_witness_six",
+    "PalomarDKPAbsorberBarrier.mixed_trade_witness_seven",
+    "PalomarDKPAbsorberBarrier.doubling_reduction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
