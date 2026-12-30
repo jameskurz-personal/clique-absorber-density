@@ -93,10 +93,10 @@ sources:
   - title: "The Absorber Density of Cliques"
     authors:
       - James Kurz
-    id: "dkp-absorber-density-barrier-preprint"
+    id: "10.5281/zenodo.25651487"
     type: paper
     location: "Companion repository https://github.com/jameskurz-personal/clique-absorber-density (paper/ and lean/)"
-    relationship: partial_formalization
+    relationship: formalizes
     author_endorsement: participated
     note: >-
       Preprint by James Kurz (ORCID 0009-0005-1784-7675, independent
